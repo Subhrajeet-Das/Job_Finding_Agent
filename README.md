@@ -3,6 +3,31 @@
 A Windows / PowerShell app that finds **US and worldwide-remote tech jobs**, tailors your CV to each one, and emails applications through your own Gmail after you approve each message.
 
 India-located jobs are **off by default** (they stay saved, just hidden). Set `INCLUDE_INDIA_JOBS=1` in `.env` to show and search them again.
+CREATE AN ENV FILE
+```# Gemini AI Configuration
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-3.5-flash-lite
+
+# Optional fallback providers
+OPENROUTER_API_KEY=
+OPENROUTER_MODEL=
+
+GROQ_API_KEY=
+GROQ_MODEL=
+# Gmail Configuration
+GMAIL_EMAIL=
+GMAIL_APP_PASSWORD=
+
+TEAM_LEAD_EMAIL=
+ADMIN_BCC_EMAIL=
+
+# Extra job sources
+# Jooble (jooble.org/api/about)
+JOOBLE_API_KEY=7b1ebb1a-bebb-4724-b008-b60f25c990d1
+# JSearch via RapidAPI (optional, LinkedIn/Indeed/Glassdoor listings)
+JSEARCH_API_KEY=
+ACCEPTED_EMPLOYMENT_TYPES=C2C,W2,FULL_TIME,CONTRACT
+```
 
 ## Start
 
