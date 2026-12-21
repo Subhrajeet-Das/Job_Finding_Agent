@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Finding Agent</title>
+<style>
+:root{--bg:#0b1220;--bg2:#101a2e;--card:#131f36;--card2:#18263f;--line:#263654;--text:#e9eff9;--muted:#8fa2bf;--accent:#38bdf8;--accent2:#818cf8;--good:#34d399;--warn:#fbbf24;--bad:#f87171;--shadow:0 8px 28px rgba(0,0,0,.30);color-scheme:dark}
+[data-theme=light]{--bg:#f4f7fc;--bg2:#e9eff9;--card:#fff;--card2:#f5f8fd;--line:#d9e2f0;--text:#13213a;--muted:#5a6d8a;--accent:#0284c7;--accent2:#4f46e5;--good:#059669;--warn:#b45309;--bad:#dc2626;--shadow:0 6px 20px rgba(30,50,90,.10);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
+button,select,input,textarea{font:inherit;color:var(--text)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:11px;padding-bottom:11px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#04121f;font-weight:800}
+.brand small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:-2px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted);background:var(--card)}
+.pill.ok{color:var(--good)}.pill.bad{color:var(--bad)}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 12px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#031521;font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+main{padding:18px 0 60px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;transition:.12s;box-shadow:var(--shadow)}
+.kpi:hover{border-color:var(--accent);transform:translateY(-2px)}
+.kpi small{display:block;color:var(--muted);font-size:12px}.kpi b{display:block;font-size:26px;line-height:1.2;margin-top:2px}.kpi span{font-size:11.5px;color:var(--muted)}
+.kpi.hot{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.kpi.hot b{color:var(--accent)}
+.tabs{display:flex;gap:4px;margin:20px 0 14px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;width:max-content;max-width:100%;overflow:auto}
+.tab{background:none;border:none;border-radius:9px;padding:8px 15px;cursor:pointer;color:var(--muted);font-weight:600;white-space:nowrap}
+.tab.on{background:var(--accent);color:#031521}.tab em{font-style:normal;font-size:11.5px;margin-left:6px;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--text) 14%,transparent)}
+.tab.on em{background:rgba(3,21,33,.2)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:12.5px;color:var(--muted)}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools input[type=search],.tools select{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+.tools input[type=search]{flex:1;min-width:210px}.tools label{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.tw{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:880px}
+th{background:var(--card2);color:var(--muted);font-size:12px;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.job:hover td{background:var(--card2)}
+.t{font-weight:600;cursor:pointer}.sub{font-size:12px;color:var(--muted)}
+.chev{background:none;border:none;color:var(--muted);cursor:pointer;padding:2px 6px;transition:.15s}.chev.open{transform:rotate(90deg)}
+.badge{padding:2px 9px;border-radius:99px;font-size:11.5px;border:1px solid var(--line);white-space:nowrap}
+.m-India{color:#fb923c;border-color:#fb923c55}.m-United{color:#60a5fa;border-color:#60a5fa55}.m-Worldwide{color:var(--accent2);border-color:#818cf855}
+.mail{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.sc{display:flex;align-items:center;gap:8px;min-width:100px}.track{height:8px;border-radius:6px;background:var(--card2);overflow:hidden;flex:1;min-width:48px}.track i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+select.st{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:4px 7px;font-size:12.5px}
+.ic{background:none;border:1px solid var(--line);border-radius:7px;padding:3px 9px;cursor:pointer;font-size:12px}.ic:hover{border-color:var(--accent)}
+tr.detail td{background:var(--card2);padding:14px 18px 18px}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}.dg h4{margin:0 0 4px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.desc{white-space:pre-wrap;max-height:200px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12.5px}
+textarea.notes{width:100%;min-height:60px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px;resize:vertical}
+.links{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.lk{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px;font-size:12.5px}.lk:hover{border-color:var(--accent);text-decoration:none}
+.empty{padding:34px;text-align:center;color:var(--muted)}
+.count{color:var(--muted);font-size:12px;margin-top:8px}
+/* ready-to-email cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.lead{padding:15px 16px;display:flex;flex-direction:column;gap:9px}
+.lead h3{margin:0;font-size:15.5px;line-height:1.3}.lead .meta{font-size:12.5px;color:var(--muted)}
+.lead .em{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px dashed color-mix(in srgb,var(--good) 55%,var(--line));border-radius:10px;padding:7px 10px;font-weight:600;word-break:break-all}
+.lead .why{font-size:12.5px;color:var(--muted)}
+.lead .foot{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.num{display:inline-grid;place-items:center;min-width:38px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent);font-weight:700;font-size:12.5px;margin-right:6px}
+.how{padding:14px 16px;margin-top:14px;font-size:13px;color:var(--muted)}.how b{color:var(--text)}
+.sect{padding:16px 18px;margin-bottom:12px}.sect h3{margin:0 0 4px;font-size:15px}.sect p{margin:0 0 8px;color:var(--muted);font-size:13px}
+.find{display:flex;gap:8px;margin:8px 0}.find input{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+/* insights */
+.ins{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.ins .panel{padding:15px 17px}.ins h2{margin:0 0 10px;font-size:14.5px}
+.fun{display:grid;grid-template-columns:140px 1fr 40px;gap:9px;align-items:center;margin:9px 0;font-size:13px}
+.hist{display:flex;align-items:flex-end;gap:5px;height:120px}.hist div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10.5px;color:var(--muted)}.hist i{display:block;width:100%;border-radius:5px 5px 0 0;min-height:2px}
+.bar{display:grid;grid-template-columns:110px 1fr 30px;gap:8px;align-items:center;margin:8px 0;font-size:12.5px}.bar .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.donutwrap{display:flex;gap:16px;align-items:center}.donut{width:110px;height:110px;border-radius:50%;flex:none;position:relative}.donut::after{content:"";position:absolute;inset:25px;background:var(--card);border-radius:50%}
+.legend{font-size:12.5px;line-height:1.8}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--card);border:1px solid var(--accent);padding:9px 16px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;box-shadow:var(--shadow);z-index:40}
+#toast.on{opacity:1;transform:translateX(-50%)}
+footer{color:var(--muted);font-size:12px;margin-top:20px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}.ins{grid-template-columns:1fr}.dg{grid-template-columns:1fr}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.fun{grid-template-columns:100px 1fr 34px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand"><div class="logo">J</div><div>Job Finding Agent<small>US &amp; remote tech roles · your applications</small></div></div>
+  <div class="row"><span class="pill" id="conn">Connecting…</span><span class="pill" id="upd">—</span>
+    <button class="btn" id="theme">◐ Theme</button><button class="btn primary" id="refresh">Refresh</button></div>
+</div></div>
+
+<main class="wrap">
+  <section class="kpis" id="kpis"></section>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-tab="jobs">Jobs <em id="cJobs">0</em></button>
+    <button class="tab" data-tab="email">✉ Ready to email <em id="cEmail">0</em></button>
+    <button class="tab" data-tab="find">Find contacts</button>
+    <button class="tab" data-tab="sent">Sent <em id="cSent">0</em></button>
+    <button class="tab" data-tab="insights">Insights</button>
+  </nav>
+
+  <section id="p-jobs">
+    <div class="chips" id="chips"></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search title, company, location, notes…   ( / )">
+      <select id="fMarket"></select><select id="fSource"></select><select id="fStatus"></select>
+      <label>Min score <input type="range" id="fMin" min="0" max="100" step="5"> <b id="minV">0</b></label>
+      <label><input type="checkbox" id="fEmail"> ✉ Has email</label>
+      <select id="fSort"><option value="score">Best match</option><option value="new">Newest</option><option value="company">Company A–Z</option></select>
+      <button class="btn" id="csv">Export CSV</button>
+    </div>
+    <div class="panel tw"><table><thead><tr><th></th><th>Role / company</th><th>Market</th><th>Match</th><th>Status</th><th>Source</th><th>Actions</th></tr></thead><tbody id="jobsBody"></tbody></table></div>
+    <div class="count" id="countLine"></div>
+  </section>
+
+  <section id="p-email" hidden>
+    <div class="grid" id="leads"></div>
+    <div class="panel how" id="howSend"><b>How to send:</b> emails are only sent from the terminal app, after you check the preview and type SEND. Run <b>option 14</b> — jobs with ✉ are listed first. Pick one, or type <b>ALL</b> to email every approved job that has a contact email. Each email gets your CV tailored to the job.</div>
+  </section>
+
+  <section id="p-find" hidden>
+    <div class="panel sect"><h3>Look up a company's recruiters</h3>
+      <p>Opens LinkedIn and Google searches in your browser. Nothing is scraped and no email is guessed.</p>
+      <div class="find"><input id="company" placeholder="Company name, e.g. PradeepIT Consulting"><button class="btn primary" id="companyGo">Show links</button></div>
+      <div class="links" id="companyLinks"></div></div>
+    <div id="roleSearches"></div>
+    <div class="panel sect"><h3>Found a hiring post with an email?</h3>
+      <p>In the terminal app choose <b>option 9 → 3</b>, paste the post, and it saves the lead with its email. It then shows up in <b>Ready to email</b>, and option 14 can send your CV to it.</p></div>
+  </section>
+
+  <section id="p-sent" hidden>
+    <div class="panel tw"><table><thead><tr><th>Sent</th><th>To</th><th>Role</th><th>Subject</th><th>CV attached</th><th>Reply</th></tr></thead><tbody id="sentBody"></tbody></table></div>
+    <div class="count">Terminal option 6 checks Gmail for replies and marks them here.</div>
+  </section>
+
+  <section id="p-insights" hidden>
+    <div class="ins">
+      <div class="panel"><h2>Pipeline</h2><div id="funnel"></div></div>
+      <div class="panel"><h2>Match score spread</h2><div class="hist" id="hist"></div></div>
+      <div class="panel"><h2>By market</h2><div id="markets"></div></div>
+      <div class="panel"><h2>By source</h2><div id="sources"></div></div>
+      <div class="panel"><h2>By status</h2><div class="donutwrap"><div class="donut" id="donut"></div><div class="legend" id="legend"></div></div></div>
+    </div>
+  </section>
+
+  <footer>Refreshes every 30 s · runs only on this computer · you can change a job's status and notes here; emails are only ever sent from the terminal after you type SEND.</footer>
+</main>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LABEL={NEW:'New',APPROVED_TO_APPLY:'Approved',SKIPPED:'Skipped',APPLIED:'Applied',APPLIED_EMAIL:'Emailed',INTERVIEW:'Interview',OFFER:'Offer',REJECTED:'Rejected'};
+const COLOR={NEW:'#94a3b8',APPROVED_TO_APPLY:'#38bdf8',APPLIED:'#a78bfa',APPLIED_EMAIL:'#818cf8',INTERVIEW:'#34d399',OFFER:'#fbbf24',SKIPPED:'#64748b',REJECTED:'#f87171'};
+const EDITABLE=['NEW','APPROVED_TO_APPLY','APPLIED','INTERVIEW','OFFER','SKIPPED','REJECTED'];
+const APPLIED_ANY=['APPLIED','APPLIED_EMAIL','INTERVIEW','OFFER'];
+const DEF={q:'',market:'',source:'',status:'',min:0,email:false,sort:'score'};
+let D=null,TOKEN='',tab='',expanded=new Set(),F={...DEF},firstLoad=true;
+try{F={...DEF,...JSON.parse(localStorage.getItem('jf_filters')||'{}')}}catch(e){}
+const saveF=()=>{try{localStorage.setItem('jf_filters',JSON.stringify(F))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)};
+const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+const ago=j=>{const a=parseInt(j.age_days);return Number.isFinite(a)&&j.age_days!==''?(a===0?'today':a+'d ago'):(j.date_posted||'').slice(0,10)};
+const waited=ts=>{const d=Date.parse(ts);if(!d)return '';const n=Math.floor((Date.now()-d)/864e5);return n<=0?'today':n+' day'+(n>1?'s':'')+' ago'};
+const link=(l,cls='lk')=>safeUrl(l.url)?`<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`:'';
+const withEmail=()=>D.jobs.filter(j=>j.public_contact_email);
+
+async function load(){
+  try{
+    const r=await fetch('/api/status',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
+    D=await r.json();TOKEN=D.token;
+    $('#conn').textContent='● Connected';$('#conn').className='pill ok';
+    $('#upd').textContent='Updated '+new Date(D.generated_at).toLocaleTimeString();
+    if(firstLoad){firstLoad=false;let t='';try{t=localStorage.getItem('jf_tab')||''}catch(e){}
+      setTab(['jobs','email','find','sent','insights'].includes(t)?t:(withEmail().length?'email':'jobs'))}
+    render();
+  }catch(e){$('#conn').textContent='● Server stopped';$('#conn').className='pill bad';$('#upd').textContent=e.message}
+}
+
+function render(){
+  kpis();charts();filterOptions();roleSearches();
+  $('#cJobs').textContent=D.jobs.length;$('#cEmail').textContent=withEmail().length;$('#cSent').textContent=D.sent.length;
+  if(!$('#jobsBody').contains(document.activeElement))jobsTable();
+  if(!$('#leads').contains(document.activeElement))leads();
+  sentTable();
+}
+
+function kpis(){
+  const k=D.kpi,c=[
+    ['Jobs found',k.total,'avg match '+k.average_score,'',{}],
+    ['✉ Have email',withEmail().length,'ready to email','hot','email'],
+    ['Approved',k.approved,'to apply','',{status:'APPROVED_TO_APPLY'}],
+    ['Emailed / applied',k.applied,'in total','',{status:'APPLIED_ANY'}],
+    ['Replies',k.replied,k.awaiting+' waiting','','sent'],
+    ['Sent today',k.sent_today+' / '+k.daily_limit,k.sent_total+' sent in total','','sent']];
+  $('#kpis').innerHTML=c.map((x,i)=>`<button class="kpi ${x[3]}" data-k="${i}"><small>${x[0]}</small><b>${esc(x[1])}</b><span>${esc(x[2])}</span></button>`).join('');
+  $('#kpis').onclick=e=>{const b=e.target.closest('.kpi');if(!b)return;const t=c[+b.dataset.k][4];
+    if(t==='sent'||t==='email'){setTab(t);return}
+    F={...DEF,...t};saveF();syncControls();setTab('jobs');jobsTable()};
+}
+
+function bars(id,obj){
+  const e=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]),m=Math.max(1,...e.map(x=>x[1]));
+  $(id).innerHTML=e.length?e.map(([k,v])=>`<div class="bar"><span class="l" title="${esc(k)}">${esc(k)}</span><div class="track"><i style="width:${v/m*100}%"></i></div><b>${v}</b></div>`).join(''):'<div class="empty">No data</div>';
+}
+function charts(){
+  const max=Math.max(1,...D.funnel.map(x=>x.value));
+  $('#funnel').innerHTML=D.funnel.map(x=>`<div class="fun"><span>${esc(x.label)}</span><div class="track"><i style="width:${x.value/max*100}%"></i></div><b>${x.value}</b></div>`).join('');
+  const b=D.score_buckets,m=Math.max(1,...b);
+  $('#hist').innerHTML=b.map((v,i)=>`<div title="${i*10}-${i*10+9}: ${v} job(s)">${v||''}<i style="height:${v/m*80}%;background:${i>=7?'var(--good)':i>=5?'var(--accent)':'#64748b'}"></i>${i*10}</div>`).join('');
+  bars('#markets',D.markets);bars('#sources',D.sources);
+  const st=Object.entries(D.statuses),tot=st.reduce((s,x)=>s+x[1],0)||1;let acc=0;
+  const seg=st.map(([k,v])=>{const a=acc/tot*360;acc+=v;return `${COLOR[k]||'#888'} ${a}deg ${acc/tot*360}deg`});
+  $('#donut').style.background=st.length?`conic-gradient(${seg.join(',')})`:'var(--card2)';
+  $('#legend').innerHTML=st.map(([k,v])=>`<div><i style="background:${COLOR[k]||'#888'}"></i>${esc(LABEL[k]||k)} · ${v}</div>`).join('');
+}
+
+function opts(sel,label,values,cur){sel.innerHTML=`<option value="">${label}</option>`+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');sel.value=cur}
+function filterOptions(){
+  opts($('#fMarket'),'All markets',[...new Set(D.jobs.map(j=>j.market).filter(Boolean))].sort(),F.market);
+  opts($('#fSource'),'All sources',[...new Set(D.jobs.map(j=>j.source).filter(Boolean))].sort(),F.source);
+  $('#fStatus').innerHTML='<option value="">All statuses</option><option value="APPLIED_ANY">Applied (any)</option>'+Object.keys(LABEL).map(k=>`<option value="${k}">${LABEL[k]}</option>`).join('');$('#fStatus').value=F.status;
+  const chips=[['strong','Strong matches (75+)'],['email','✉ Has email'],['review','Needs review'],['remote','Worldwide remote'],['us','United States']];
+  if(D.jobs.some(j=>j.market==='India'))chips.push(['india','India']);
+  chips.push(['clear','Clear filters']);
+  $('#chips').innerHTML=chips.map(c=>`<button class="chip" data-c="${c[0]}">${c[1]}</button>`).join('');
+}
+function syncControls(){$('#q').value=F.q;$('#fMin').value=F.min;$('#minV').textContent=F.min;$('#fEmail').checked=F.email;$('#fSort').value=F.sort;if(D)filterOptions()}
+
+function filtered(){
+  const q=F.q.trim().toLowerCase();
+  const r=D.jobs.filter(j=>{
+    if(F.market&&j.market!==F.market)return false;if(F.source&&j.source!==F.source)return false;
+    if(F.status==='APPLIED_ANY'){if(!APPLIED_ANY.includes(j.status))return false}else if(F.status&&j.status!==F.status)return false;
+    if((+j.match_score||0)<F.min)return false;if(F.email&&!j.public_contact_email)return false;
+    if(q&&!(j.title+' '+j.company+' '+j.location+' '+j.match_reasons+' '+j.notes).toLowerCase().includes(q))return false;return true});
+  if(F.sort==='new')r.sort((a,b)=>(a.age_days===''?999:+a.age_days)-(b.age_days===''?999:+b.age_days));
+  else if(F.sort==='company')r.sort((a,b)=>a.company.localeCompare(b.company));
+  else r.sort((a,b)=>(+b.match_score||0)-(+a.match_score||0));
+  return r;
+}
+const statusSel=j=>{const st=EDITABLE.includes(j.status)?EDITABLE:[...EDITABLE,j.status];
+  return `<select class="st">${st.map(s=>`<option value="${s}" ${s===j.status?'selected':''} ${s==='APPLIED_EMAIL'?'disabled':''}>${esc(LABEL[s]||s)}</option>`).join('')}</select>`};
+
+function jobsTable(){
+  const rows=filtered(),body=$('#jobsBody');
+  $('#countLine').textContent=`Showing ${rows.length} of ${D.jobs.length} jobs`;
+  if(!rows.length){body.innerHTML=`<tr><td colspan="7" class="empty">${D.jobs.length?'No jobs match these filters.':'No jobs saved yet. Run option 2 in the terminal app.'}</td></tr>`;return}
+  body.innerHTML=rows.map(j=>{
+    const open=expanded.has(j.job_id),sc=+j.match_score||0,apply=safeUrl(j.application_url)||safeUrl(j.source_url),rec=(j.contact_links||[])[0];
+    let h=`<tr class="job" data-id="${esc(j.job_id)}"><td><button class="chev ${open?'open':''}" aria-label="Details">▸</button></td>
+      <td><div class="t">${esc(j.title)}</div><div class="sub">${esc(j.company)} · ${esc(j.location||'Location not listed')}</div></td>
+      <td><span class="badge m-${esc((j.market||'').split(' ')[0])}">${esc(j.market||'—')}</span></td>
+      <td><div class="sc"><div class="track"><i style="width:${sc}%"></i></div><b>${sc}</b></div></td>
+      <td>${statusSel(j)}</td>
+      <td>${esc(j.source)}<div class="sub">${esc(ago(j))}</div></td>
+      <td>${apply?`<a href="${esc(apply)}" target="_blank" rel="noopener">Apply ↗</a> `:''}${j.public_contact_email?`<button class="ic mail" data-copy="${esc(j.public_contact_email)}" title="${esc(j.public_contact_email)}">✉ Copy</button>`:(rec?link({label:'Recruiters',url:rec.url},'ic'):'')}</td></tr>`;
+    if(open)h+=`<tr class="detail" data-for="${esc(j.job_id)}"><td colspan="7"><div class="dg">
+      <div><h4>Why it matched</h4>${esc(j.match_reasons||'—')}<h4 style="margin-top:10px">Eligibility check</h4>${esc(j.eligibility_note||'—')}<h4 style="margin-top:10px">Type</h4>${esc(j.employment_type||'—')}</div>
+      <div><h4>Contact</h4>${j.public_contact_email?`${esc(j.recruiter_name||'Contact')} · <b>${esc(j.public_contact_email)}</b><div class="sub">${esc(j.contact_evidence||'')}</div>`:'No email published in this post.'}
+        <div class="links">${(j.contact_links||[]).map(l=>link(l)).join('')}</div>
+        <h4 style="margin-top:10px">My notes</h4><textarea class="notes" maxlength="2000" placeholder="Interview date, recruiter name, follow-up…">${esc(j.notes)}</textarea></div>
+      <div style="grid-column:1/-1"><h4>Job description</h4><div class="desc">${esc(j.description||'No description supplied by the source.')}</div></div></div></td></tr>`;
+    return h}).join('');
+}
+
+function leads(){
+  const rows=withEmail().filter(j=>!['SKIPPED','REJECTED'].includes(j.status)).sort((a,b)=>(a.status==='APPLIED_EMAIL')-(b.status==='APPLIED_EMAIL')||(+b.match_score||0)-(+a.match_score||0));
+  $('#howSend').hidden=!rows.length;
+  if(!rows.length){$('#leads').innerHTML=`<div class="panel empty" style="grid-column:1/-1"><b>No jobs with a contact email yet.</b><br>Himalayas, Remotive and most boards rarely publish recruiter emails.<br><br>
+    • Run <b>option 2</b> again: it now also reads Hacker News “Who is hiring” posts, which often include an apply-by-email address.<br>
+    • Use the <a href="#" id="goFind">Find contacts</a> tab to search LinkedIn for recruiters and hiring posts.<br>
+    • Found a post with an email? Terminal <b>option 9 → 3</b> saves it here.</div>`;const g=$('#goFind');if(g)g.onclick=e=>{e.preventDefault();setTab('find')};return}
+  $('#leads').innerHTML=rows.map(j=>{const apply=safeUrl(j.application_url)||safeUrl(j.source_url),sc=+j.match_score||0,done=j.status==='APPLIED_EMAIL';
+    return `<div class="panel lead" data-id="${esc(j.job_id)}">
+      <div><h3><span class="num">${sc}</span>${esc(j.title)}</h3><div class="meta">${esc(j.company)} · ${esc(j.location||'')} · <span class="badge m-${esc((j.market||'').split(' ')[0])}">${esc(j.market||'—')}</span> · ${esc(j.source)}</div></div>
+      <div class="em">✉ ${esc(j.public_contact_email)} <button class="ic" data-copy="${esc(j.public_contact_email)}">Copy</button></div>
+      <div class="why">${esc(j.match_reasons||'')}</div>
+      <div class="foot">${done?'<span class="badge mail">Emailed</span>':statusSel(j)}
+        <div class="links" style="margin:0">${apply?link({label:'Open post',url:apply}):''}${(j.contact_links||[]).slice(0,2).map(l=>link(l)).join('')}</div></div></div>`}).join('');
+}
+
+function sentTable(){
+  $('#sentBody').innerHTML=D.sent.length?D.sent.map(s=>`<tr><td>${esc((s.timestamp||'').replace('T',' ').slice(0,16))}<div class="sub">${esc(waited(s.timestamp))}</div></td>
+    <td>${esc(s.to)}<div class="sub">${esc(s.name)}</div></td><td>${esc(s.role)}</td><td>${esc(s.subject)}</td><td>${esc(s.cv||'—')}</td>
+    <td>${s.replied?'<span class="badge mail">Replied</span>':'<span class="badge">Waiting</span>'}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">No application emails sent yet. Use terminal option 14 or 15.</td></tr>';
+}
+
+function roleSearches(){
+  $('#roleSearches').innerHTML=(D.searches||[]).map(s=>`<div class="panel sect"><h3>${esc(s.group)}</h3><p>Searching for “${esc(s.term)}” — US and remote</p><div class="links">${s.links.map(l=>link(l)).join('')}</div></div>`).join('')||'';
+}
+const enc=encodeURIComponent;
+function companyLinks(c){return [
+  {label:'LinkedIn people: recruiters & HR',url:'https://www.linkedin.com/search/results/people/?keywords='+enc(c+' recruiter OR "talent acquisition" OR "HR" OR "hiring manager"')},
+  {label:'LinkedIn posts: hiring',url:'https://www.linkedin.com/search/results/content/?keywords='+enc(c+' hiring')+'&datePosted=%22past-month%22&sortBy=%22date_posted%22'},
+  {label:'Google: public hiring posts',url:'https://www.google.com/search?q='+enc('site:linkedin.com/posts "'+c+'" hiring ("email" OR "send your resume")')+'&tbs=qdr:m'},
+  {label:'Google: careers / contact page',url:'https://www.google.com/search?q='+enc('"'+c+'" careers contact HR')}]}
+
+function setTab(t){tab=t;try{localStorage.setItem('jf_tab',t)}catch(e){}
+  $$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  ['jobs','email','find','sent','insights'].forEach(n=>$('#p-'+n).hidden=n!==t)}
+
+async function post(id,payload){
+  try{const r=await fetch('/api/update',{method:'POST',headers:{'Content-Type':'application/json','X-Dashboard-Token':TOKEN},body:JSON.stringify({job_id:id,...payload})});
+    const d=await r.json();toast(d.ok?'Saved':d.message||'Could not save')}catch(e){toast('Could not reach the dashboard server')}
+  load();
+}
+
+// events
+$('#refresh').onclick=load;
+$('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('jf_theme',t)}catch(e){}};
+try{const t=localStorage.getItem('jf_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)setTab(b.dataset.tab)};
+const upd=(k,v)=>{F[k]=v;saveF();if(D)jobsTable()};
+$('#q').oninput=e=>upd('q',e.target.value);$('#fMarket').onchange=e=>upd('market',e.target.value);$('#fSource').onchange=e=>upd('source',e.target.value);$('#fStatus').onchange=e=>upd('status',e.target.value);
+$('#fMin').oninput=e=>{$('#minV').textContent=e.target.value;upd('min',+e.target.value)};$('#fEmail').onchange=e=>upd('email',e.target.checked);$('#fSort').onchange=e=>upd('sort',e.target.value);
+$('#chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.c;
+  if(k==='clear')F={...DEF};else if(k==='strong')F={...F,min:75};else if(k==='email')F={...F,email:true};else if(k==='review')F={...F,status:'NEW'};
+  else if(k==='india')F={...F,market:'India'};else if(k==='us')F={...F,market:'United States'};else if(k==='remote')F={...F,market:'Worldwide remote'};
+  saveF();syncControls();jobsTable()};
+const copyHandler=e=>{const cp=e.target.closest('[data-copy]');if(!cp)return false;navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast('Email copied'),()=>toast('Copy failed'));return true};
+$('#jobsBody').onclick=e=>{if(copyHandler(e))return;const tr=e.target.closest('tr.job');if(!tr||e.target.closest('select,a'))return;
+  const id=tr.dataset.id;expanded.has(id)?expanded.delete(id):expanded.add(id);jobsTable()};
+$('#jobsBody').onchange=e=>{const s=e.target.closest('select.st');if(s)post(s.closest('tr').dataset.id,{status:s.value})};
+$('#leads').onclick=copyHandler;
+$('#leads').onchange=e=>{const s=e.target.closest('select.st');if(s)post(s.closest('.lead').dataset.id,{status:s.value})};
+$('#jobsBody').addEventListener('focusout',e=>{const t=e.target.closest('textarea.notes');if(!t)return;const id=t.closest('tr').dataset.for,j=D.jobs.find(x=>x.job_id===id);
+  if(j&&j.notes!==t.value.trim()){j.notes=t.value.trim();post(id,{notes:t.value})}});
+$('#companyGo').onclick=()=>{const c=$('#company').value.trim();if(!c){toast('Type a company name');return}$('#companyLinks').innerHTML=companyLinks(c).map(l=>link(l)).join('')};
+$('#company').onkeydown=e=>{if(e.key==='Enter')$('#companyGo').click()};
+$('#csv').onclick=()=>{const rows=filtered(),cols=['title','company','market','location','match_score','status','source','public_contact_email','application_url','notes'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',csv=[cols.join(','),...rows.map(r=>cols.map(c=>q(r[c])).join(','))].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='jobs_filtered.csv';a.click();URL.revokeObjectURL(a.href)};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();setTab('jobs');$('#q').focus()}});
+syncControls();load();setInterval(load,30000);
+</script>
+</body></html>

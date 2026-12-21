@@ -1,0 +1,10 @@
+JOB FINDING AGENT - START HERE
+==============================
+
+1. Double-click setup_windows.bat (first time only).
+2. Put your keys in .env (copy .env.example to .env). Needed: GMAIL_EMAIL and GMAIL_APP_PASSWORD.
+3. Double-click run_project.bat, or in PowerShell:  .\.venv\Scripts\python.exe main.py
+
+Menu: 2 finds jobs (US + worldwide remote), 3 reviews them, 9 finds recruiters and LinkedIn searches,
+14 emails an application with your CV (type ALL for every approved job), 13 opens the dashboard, 16 exits.
+Emails are only sent after you check the preview and type SEND.

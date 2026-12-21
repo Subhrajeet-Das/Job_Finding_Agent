@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+output/customized_resumes/*
+!output/customized_resumes/.gitkeep
+output/reports/*
+!output/reports/.gitkeep
+database/*.csv
+!database/README.txt
+
+database/source_cache/*.json
+output/applications/*
+!output/applications/.gitkeep

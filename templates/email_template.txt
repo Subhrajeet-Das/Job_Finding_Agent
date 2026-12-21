@@ -1,0 +1,9 @@
+Hello {recruiter_name},
+
+I saw your post about the {role} opportunity. My background includes {experience}.
+Relevant skills from my verified profile include {skills}.
+
+Please let me know whether the position is still open and whether you would be willing to review my profile.
+
+Regards,
+{candidate_name}

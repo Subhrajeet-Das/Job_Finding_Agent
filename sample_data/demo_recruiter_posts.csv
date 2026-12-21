@@ -1,0 +1,25 @@
+﻿recruiter_name,recruiter_email,email_publicly_listed,email_source_url,company,role,location,employment_types,posted_age_hours,post_url,job_description,demo_only
+Jordan Lee,recruiting@example.invalid,true,https://www.linkedin.com/posts/demo-post-001,Northstar Data Labs,Junior Python Developer,"Dallas, TX, USA",W2,2,https://www.linkedin.com/posts/demo-post-001,"Job Title: Junior Python Developer
+Company: Northstar Data Labs
+Location: Dallas, TX, USA
+Employment Type: W2
+Posted: 2 hours ago
+Responsibilities: Build Python services, write SQL queries, maintain ETL jobs.
+Required Skills: Python, SQL, Pandas.
+Experience: 0-2 years. [SYNTHETIC DEMO POST]",true
+Taylor Reed,bi-recruiter@example.invalid,true,https://www.linkedin.com/posts/demo-post-002,Blue Oak Analytics,Junior Power BI Developer,"Remote, USA",Contract,3,https://www.linkedin.com/posts/demo-post-002,"Job Title: Junior Power BI Developer
+Company: Blue Oak Analytics
+Location: Remote, USA
+Employment Type: Contract
+Posted: 3 hours ago
+Responsibilities: Create Power BI reports and data models.
+Required Skills: SQL, Power BI, Python.
+Experience: 1-2 years. [SYNTHETIC DEMO POST]",true
+Morgan Carter,analyst-recruiter@example.invalid,true,https://www.linkedin.com/posts/demo-post-003,Redwood Insights,Junior Data Analyst,"Austin, TX, USA",Full-time,5,https://www.linkedin.com/posts/demo-post-003,"Job Title: Junior Data Analyst
+Company: Redwood Insights
+Location: Austin, TX, USA
+Employment Type: Full-time
+Posted: 5 hours ago
+Responsibilities: Prepare datasets, analyze trends, write SQL reports.
+Required Skills: SQL, Excel, Python.
+Experience: Entry level. [SYNTHETIC DEMO POST]",true
